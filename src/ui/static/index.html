@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LobbyPup — Hotel Operations Copilot</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <strong>LobbyPup</strong>
+      <span class="chip muted" id="hotel-time">Hotel: --:--</span>
+      <span class="chip muted" id="real-elapsed">Elapsed: 0s</span>
+      <span class="chip muted" id="speed-ratio">Speed: --x</span>
+    </div>
+    <div class="controls">
+      <span class="chip" id="api-budget">API: 0.0 req/s</span>
+      <span class="chip" id="llm-health">LLM: CHECKING</span>
+      <span class="chip hidden warn" id="reconcile-chip">Drift: 0</span>
+      <div class="mode-group" role="group" aria-label="Automation Mode">
+        <button class="btn mode-btn" data-mode="LIVE">LIVE</button>
+        <button class="btn mode-btn" data-mode="DRY_RUN" title="Shortcut: D">DRY-RUN</button>
+        <button class="btn mode-btn" data-mode="PAUSED" title="Shortcut: P">PAUSE</button>
+      </div>
+      <button class="btn secondary" id="open-review-btn">Post-Run Review</button>
+    </div>
+  </header>
+
+  <div class="banner error hidden" id="api-error-banner" role="alert"></div>
+
+  <!-- Notice Center Modal Banner (highest z-order) -->
+  <section class="notice-modal hidden" id="notice-modal" role="dialog" aria-modal="true" aria-label="Notice Center">
+    <div class="notice-card">
+      <div class="notice-head">
+        <h2>&#9888; URGENT NOTICE</h2>
+        <span class="chip critical" id="notice-countdown">--s left</span>
+      </div>
+      <p class="notice-raw" id="notice-text"></p>
+      <div class="notice-cols">
+        <div>
+          <h3>Constraint Diff</h3>
+          <ul id="notice-diff"></ul>
+          <div class="unsure-box hidden" id="notice-unsure-box">
+            <strong>I'm unsure about:</strong>
+            <ul id="notice-unsure-list"></ul>
+          </div>
+        </div>
+        <div>
+          <h3>Dry-Run Plan</h3>
+          <ul id="notice-actions"></ul>
+        </div>
+      </div>
+      <div class="notice-buttons">
+        <button class="btn primary" id="approve-notice-btn" title="Shortcut: A">Approve All</button>
+        <button class="btn danger" id="reject-notice-btn">Reject</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="grid-layout">
+    <!-- B. Deadline Rail (left) -->
+    <aside class="panel" aria-label="Deadline Rail">
+      <h2>Deadlines (Real Seconds)</h2>
+      <div id="deadline-list" class="scroll-list"></div>
+    </aside>
+
+    <!-- A. Floor Plan (center) -->
+    <section class="panel" aria-label="Floor Plan">
+      <div class="panel-head">
+        <h2>Floor Plan</h2>
+        <span class="score-pill" id="shadow-score">Est. Score: --/100</span>
+      </div>
+      <div id="floor-plan" class="floor-plan"></div>
+    </section>
+
+    <!-- C. Guest Inbox (right) -->
+    <aside class="panel" aria-label="Guest Inbox">
+      <h2>Guest Inbox</h2>
+      <div id="inbox-list" class="scroll-list"></div>
+    </aside>
+  </main>
+
+  <!-- E. Why Feed (bottom) -->
+  <section class="panel why-panel" aria-label="Decision Log">
+    <div class="panel-head">
+      <h2>Why Feed (Verified Decisions)</h2>
+      <input id="why-filter" type="search" placeholder="Filter room, guest, or action (shortcut: /)" aria-label="Filter decision log" />
+    </div>
+    <div id="why-feed" class="why-feed"></div>
+  </section>
+
+  <!-- Room Inspector Drawer -->
+  <aside class="drawer hidden" id="room-drawer" aria-label="Room Details">
+    <div class="drawer-head">
+      <h2 id="drawer-room-title">Room ---</h2>
+      <button class="btn secondary" id="close-drawer-btn">Close</button>
+    </div>
+    <div id="drawer-room-body"></div>
+    <div class="drawer-actions">
+      <h3>Manual Actions</h3>
+      <div class="manual-row">
+        <select id="manual-booking-select" aria-label="Select booking"></select>
+        <button class="btn primary" id="manual-assign-btn">Assign</button>
+      </div>
+      <div class="manual-row">
+        <button class="btn secondary" id="manual-clean-btn">Dispatch Clean</button>
+        <button class="btn secondary" id="manual-repair-btn">Dispatch Repair</button>
+      </div>
+      <label class="force-check"><input type="checkbox" id="manual-force-check" /> Force despite validator warning</label>
+      <p id="manual-feedback" class="muted"></p>
+    </div>
+  </aside>
+
+  <!-- Review Modal -->
+  <section class="notice-modal hidden" id="review-modal" role="dialog" aria-modal="true" aria-label="Post-Run Review">
+    <div class="notice-card">
+      <div class="notice-head">
+        <h2>Post-Run Review &amp; Shadow Score</h2>
+        <button class="btn secondary" id="close-review-btn">Close</button>
+      </div>
+      <pre id="review-markdown" class="review-pre"></pre>
+    </div>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

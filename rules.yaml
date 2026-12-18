@@ -1,0 +1,28 @@
+# Operational rules for Night Manager (hot-reloadable)
+default_mode: LIVE
+
+weights:
+  type_excess_step: 15.0
+  scarce_family_penalty: 10.0
+  scarce_floor1_penalty: 8.0
+  soft_comment_violation: 25.0
+  dirtiness_delay_per_min: 0.5
+  move_inhouse_penalty: 1000.0
+
+horizons:
+  assign_commit_horizon_hotel_min: 60
+  clean_buffer_hotel_min: 10
+  clean_duration_hotel_min: 30
+  clean_sla_hotel_min: 240
+  repair_duration_hotel_min: 45
+  repair_sla_hotel_min: 120
+  normal_reply_sla_hotel_min: 120
+  safety_reply_sla_hotel_min: 30
+  guest_wait_limit_hotel_min: 30
+  notice_auto_exec_margin_ratio: 0.20
+
+polling:
+  max_req_per_sec: 4.0
+  events_poll_real_sec: 2.0
+  rooms_poll_real_sec: 3.0
+  bookings_poll_hotel_min: 60
